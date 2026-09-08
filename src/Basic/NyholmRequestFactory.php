@@ -9,20 +9,34 @@ use Lsr\Exceptions\DispatchBreakException;
 use Lsr\Interfaces\RequestFactoryInterface;
 use Nyholm\Psr7\Factory\Psr17Factory;
 use Nyholm\Psr7Server\ServerRequestCreator;
+use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
 final readonly class NyholmRequestFactory implements RequestFactoryInterface
 {
     private ServerRequestCreator $requestCreator;
 
+    private Psr17Factory $psr17Factory;
+
     public function __construct() {
-        $psr17Factory = new Psr17Factory();
+        $psr17Factory = $this->psr17Factory = new Psr17Factory();
         $this->requestCreator = new ServerRequestCreator(
             $psr17Factory, // ServerRequestFactory
             $psr17Factory, // UriFactory
             $psr17Factory, // UploadedFileFactory
             $psr17Factory, // StreamFactory
         );
+    }
+
+    public function createRequest(string $method, $uri): RequestInterface {
+        return $this->psr17Factory->createRequest($method, $uri);
+    }
+
+    /**
+     * @param array<array-key, mixed> $serverParams
+     */
+    public function createServerRequest(string $method, $uri, array $serverParams = []): ServerRequestInterface {
+        return $this->psr17Factory->createServerRequest($method, $uri, $serverParams);
     }
 
     /**
