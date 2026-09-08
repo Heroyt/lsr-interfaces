@@ -9,13 +9,18 @@
       "url": "https://packages.laserliga.cz"
     }
   ],
+  "scripts": {
+    "cs:fix": "./vendor/bin/php-cs-fixer fix --config=.php-cs-fixer.php",
+    "cbf": "@cs:fix",
+    "cs": "./vendor/bin/php-cs-fixer fix --config=.php-cs-fixer.php --dry-run --diff"
+  },
   "require-dev": {
     "roave/security-advisories": "dev-latest",
     "phpunit/phpunit": "^12",
     "phpstan/phpstan": "^2",
     "nyholm/psr7-server": "^1.1",
     "lsr/routing": "^0.4.2",
-    "squizlabs/php_codesniffer": "^4"
+    "friendsofphp/php-cs-fixer": "^3.95"
   },
   "autoload": {
     "psr-4": {
