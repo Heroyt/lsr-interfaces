@@ -10,6 +10,9 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\UriInterface;
 use RuntimeException;
 
+/**
+ * @phpstan-consistent-constructor
+ */
 class DispatchBreakException extends RuntimeException
 {
     protected static ResponseFactoryInterface $responseFactory;
@@ -21,9 +24,8 @@ class DispatchBreakException extends RuntimeException
     }
 
     /**
-     * @param object|array<string|int,mixed>|string|resource $data
      * @param int                                            $code
-     * @param array<string,string>                           $headers
+     * @param array<string, string|string[]>                  $headers
      *
      * @return static
      */
@@ -77,7 +79,8 @@ class DispatchBreakException extends RuntimeException
     }
 
     /**
-     * @param string|array<string,mixed>|object|null $message
+     * @param string|array<array-key,mixed>|object|null $message
+     * @param array<string, string|string[]> $headers
      */
     public static function createBadRequest(
         string|array|object|null $message = 'Bad request',

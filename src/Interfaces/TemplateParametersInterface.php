@@ -15,7 +15,7 @@ interface TemplateParametersInterface extends ArrayAccess, JsonSerializable
     /**
      * Get only component-level props
      *
-     * @return array<string, mixed>
+     * @return array<array-key, mixed>
      */
     public function getProps(): array;
 
