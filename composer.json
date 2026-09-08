@@ -13,6 +13,8 @@
     "roave/security-advisories": "dev-latest",
     "phpunit/phpunit": "^12",
     "phpstan/phpstan": "^2",
+    "nyholm/psr7-server": "^1.1",
+    "lsr/routing": "^0.4.2",
     "squizlabs/php_codesniffer": "^4"
   },
   "autoload": {
