@@ -1,8 +1,8 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Lsr\Interfaces;
-
 
 use ArrayAccess;
 use JsonSerializable;
@@ -12,7 +12,6 @@ use JsonSerializable;
  */
 interface TemplateParametersInterface extends ArrayAccess, JsonSerializable
 {
-
     /**
      * Get only component-level props
      *

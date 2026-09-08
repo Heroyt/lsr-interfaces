@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Lsr\Enums;
 
 /**
@@ -9,17 +11,16 @@ namespace Lsr\Enums;
  */
 enum RequestMethod: string
 {
-
-	case GET = 'GET';
-	case POST = 'POST';
-	case PUT = 'PUT';
-	case PATCH = 'PATCH';
-	case OPTIONS = 'OPTIONS';
-	case CONNECT = 'CONNECT';
-	case TRACE = 'TRACE';
-	case UPDATE = 'UPDATE';
-	case DELETE = 'DELETE';
-	case HEAD  = 'HEAD';
-	case CLI = 'CLI';
+    case GET = 'GET';
+    case POST = 'POST';
+    case PUT = 'PUT';
+    case PATCH = 'PATCH';
+    case OPTIONS = 'OPTIONS';
+    case CONNECT = 'CONNECT';
+    case TRACE = 'TRACE';
+    case UPDATE = 'UPDATE';
+    case DELETE = 'DELETE';
+    case HEAD  = 'HEAD';
+    case CLI = 'CLI';
 
 }
