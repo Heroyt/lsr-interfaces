@@ -21,14 +21,23 @@ interface SessionInterface
     public static function getInstance(): static;
 
     /**
-     * @post Initialized a session storage if not already initialized
+     * Start the session of the current request: resume the session named by the request's session cookie, or start
+     * a new one.
+     *
+     * State held from before (data read or changed outside a request, or for a previous request) is discarded
+     * unsaved. A long-lived worker (lsr/roadrunner) shares one instance across requests and calls init() at the start
+     * of every request, even when the session is already initialized.
+     *
+     * @post The session of the current request is active
      *
      * @return void
      */
     public function init(): void;
 
     /**
-     * Close the current session
+     * Save and close the current session
+     *
+     * A session whose data the request never read keeps its stored data.
      *
      * @return void
      */
