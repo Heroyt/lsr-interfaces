@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Lsr\Interfaces;
 
+use InvalidArgumentException;
+
 interface CookieJarInterface
 {
     /**
@@ -24,8 +26,12 @@ interface CookieJarInterface
      * @param string           $domain
      * @param bool             $secure
      * @param bool             $httponly
+     * @param string|null      $sameSite `Lax`, `Strict` or `None` (case-insensitive, `None` requires `$secure`);
+     *                                   `null` sends no `SameSite` attribute
+     *
+     * @throws InvalidArgumentException For an unknown `$sameSite` value, or `None` without `$secure`
      */
-    public function set(string $name, string $value, int $expire = 0, string $path = '/', string $domain = '', bool $secure = false, bool $httponly = false): void;
+    public function set(string $name, string $value, int $expire = 0, string $path = '/', string $domain = '', bool $secure = false, bool $httponly = false, ?string $sameSite = null): void;
 
     /**
      * @param non-empty-string $name
