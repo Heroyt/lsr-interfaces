@@ -2,7 +2,7 @@
   "name": "lsr/interfaces",
   "license": "MIT",
   "description": "Laser framework core - Interfaces.",
-  "version": "0.3.23",
+  "version": "0.3.24",
   "repositories": [
     {
       "type": "composer",
